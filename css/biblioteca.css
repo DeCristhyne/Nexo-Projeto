@@ -1,0 +1,1473 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+/* ========================================
+   1. CONFIGURAÇÕES GERAIS
+======================================== */
+
+:root {
+    /* Tipografia */
+    --fonte-principal: "DM Sans", sans-serif;
+    --fonte-secundaria: "Inter", sans-serif;
+
+    /* Cores principais */
+    --cor-verde-escuro: #254A32;
+    --cor-verde-claro: #70B875;
+    --cor-verde-medio: #2C732C;
+    --cor-roxo: #59264F;
+
+    /* Textos */
+    --cor-texto: #202023;
+    --cor-texto-secundario: #62626A;
+
+    /* Fundos e superfícies */
+    --cor-fundo: #FFFFFF;
+    --cor-menu: #F3F3F3;
+    --cor-card: #D9D9D9;
+    --cor-borda: #D8D8D8;
+
+    /* Variações de verde */
+    --cor-verde-claro-fundo: #EFF7EF;
+    --cor-verde-borda: #DCE9DF;
+
+    /* Estados */
+    --cor-erro: #B42318;
+    --cor-foco: #2468B4;
+
+    /* Espaçamentos */
+    --espacamento-pequeno: 8px;
+    --espacamento-medio: 16px;
+    --espacamento-grande: 24px;
+    --espacamento-extra: 40px;
+
+    /* Bordas */
+    --raio-pequeno: 8px;
+    --raio-medio: 12px;
+    --raio-grande: 16px;
+    --raio-total: 999px;
+
+    /* Sombras */
+    --sombra-card: 0 2px 2px rgba(0, 0, 0, 0.09);
+    --sombra-modal: 0 18px 55px rgba(0, 0, 0, 0.25);
+}
+
+
+/* ========================================
+   2. RESET E ACESSIBILIDADE
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+
+    font-family: var(--fonte-principal);
+    font-size: 14px;
+    line-height: 1.5;
+
+    color: var(--cor-texto);
+    background-color: var(--cor-fundo);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--cor-foco);
+    outline-offset: 4px;
+}
+
+.visually-hidden {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* ========================================
+   3. ESTRUTURA PRINCIPAL
+======================================== */
+
+.app {
+    display: flex;
+
+    width: 100%;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex: 1;
+
+    width: calc(100% - 190px);
+    min-width: 0;
+}
+
+
+/* ========================================
+   4. CABEÇALHO
+   Mesmo padrão da Home.
+   Identidade verde da Biblioteca.
+======================================== */
+
+/* /* CABEÇALHO */
+.desktop-header {
+    width: 100%;
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 32px;
+
+    background: linear-gradient(
+        110deg,
+        #9b29b8,
+        #59264F,
+        #986ab3,
+        #59264F,
+        #59264F
+    );
+
+    background-size: 300% 300%;
+    animation: gradienteCabecalho 14s ease infinite;
+    color: #FFFFFF;
+}
+
+@keyframes gradienteCabecalho {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* LOGO E NOME */
+.desktop-header .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.desktop-header .logo h1 {
+    font-family: var(--fonte-secundaria);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.desktop-header .logo-simbolo {
+    width: 32px;
+    height: 32px;
+    display: block;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+/* FOTO DE PERFIL */
+.desktop-header .foto-perfil {
+    width: 36px;
+    height: 36px;
+    display: block;
+    border-radius: var(--raio-total);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.desktop-header .foto-perfil img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* ========================================
+   5. MENU LATERAL
+   Mesmo padrão da Home.
+======================================== */
+
+.sidebar {
+    width: 190px;
+    min-width: 190px;
+
+    flex-shrink: 0;
+
+    padding: 24px 12px;
+
+    background-color: var(--cor-menu);
+}
+
+.sidebar-title {
+    margin-bottom: 16px;
+    padding-left: 12px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.nav-item {
+    min-height: 40px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 8px 12px;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    border-left: 3px solid transparent;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+/* Preserva os SVGs originais da Biblioteca */
+
+.nav-item svg {
+    width: 20px;
+    height: 20px;
+
+    flex-shrink: 0;
+}
+
+/* Ícones que não são SVG */
+
+.nav-icon {
+    width: 20px;
+    height: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    font-size: 20px;
+    color: #4C514C;
+}
+
+.nav-item:hover {
+    background-color: #E7E7E7;
+}
+
+.nav-item.active {
+    background-color: #E5E5E5;
+
+    border-left-color: var(--cor-roxo);
+
+    font-weight: 700;
+}
+
+
+/* ========================================
+   6. CONTEÚDO DA BIBLIOTECA
+======================================== */
+
+.library-page {
+    min-height: calc(100vh - 64px);
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 32px;
+}
+
+
+/* ========================================
+   7. TÍTULO DA PÁGINA
+   Mesmo alinhamento da saudação da Home.
+======================================== */
+
+.page-heading {
+    width: 100%;
+    max-width: 760px;
+
+    margin: 0 auto 16px;
+
+    text-align: left;
+}
+
+.page-heading h1 {
+    font-family: var(--fonte-principal);
+
+    font-size: clamp(20px, 2vw, 24px);
+    font-weight: 600;
+
+    line-height: 1.3;
+    letter-spacing: -0.4px;
+
+    color: var(--cor-texto);
+}
+
+
+/* ========================================
+   8. CABEÇALHO MOBILE
+======================================== */
+
+.mobile-header {
+    display: none;
+}
+
+
+/* ========================================
+   9. BARRA DE PESQUISA
+   Mesmo padrão da Home.
+======================================== */
+
+.search-form {
+    width: 100%;
+    max-width: 760px;
+    min-height: 44px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin: 0 auto 24px;
+    padding: 0 14px;
+
+    border: 1px solid #8C9D8F;
+    border-radius: var(--raio-total);
+
+    background-color: var(--cor-fundo);
+}
+
+.search-form:focus-within {
+    outline: 3px solid var(--cor-foco);
+    outline-offset: 3px;
+}
+
+.search-form input {
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+    height: 38px;
+
+    padding: 0;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    font-family: var(--fonte-principal);
+    font-size: 13px;
+
+    color: var(--cor-texto);
+}
+
+.search-form input::placeholder {
+    color: #73737A;
+}
+
+.search-form input:focus-visible {
+    outline: none;
+}
+
+.search-form button {
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: var(--raio-total);
+
+    background: transparent;
+    color: var(--cor-verde-escuro);
+
+    font-size: 20px;
+}
+
+.search-form button:hover {
+    background-color: var(--cor-verde-claro-fundo);
+}
+
+.search-form .icone-pesquisa {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+
+/* ========================================
+   10. FILTROS
+======================================== */
+
+.filters {
+    width: 100%;
+    max-width: 760px;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin: 0 auto 25px;
+    justify-content: flex-start;
+}
+
+.filter {
+    padding: 6px 15px;
+  
+
+    border: 1px solid #E6E7E4;
+    border-radius: 20px;
+
+    background-color: var(--cor-fundo);
+    color: #373A36;
+
+    font-size: 11px;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.filter:hover {
+    border-color: var(--cor-verde-escuro);
+    color: var(--cor-verde-escuro);
+}
+
+.filter.active {
+    background-color: var(--cor-verde-escuro);
+    border-color: var(--cor-verde-escuro);
+    color: #FFFFFF;
+}
+
+
+/* ========================================
+   11. CARDS DOS ARTIGOS
+======================================== */
+
+.article-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 22px 24px;
+
+    align-content: start;
+}
+
+.article-card {
+    --accent: var(--cor-roxo);
+
+    min-height: 145px;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 17px 16px 14px;
+
+    border: 1px solid #E0E1DE;
+    border-top: 4px solid var(--accent);
+    border-radius: 19px;
+
+    background-color: var(--cor-fundo);
+
+    box-shadow: var(--sombra-card);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.article-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 7px 16px rgba(0, 0, 0, 0.1);
+}
+
+.category-tag {
+    display: inline-flex;
+    align-self: flex-start;
+
+    padding: 4px 8px;
+
+    border-radius: var(--raio-pequeno);
+
+    background-color: #E6EEE4;
+    color: var(--cor-verde-escuro);
+
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.article-card h2 {
+    margin: 11px 0 5px;
+
+    font-size: 14px;
+    line-height: 1.35;
+    font-weight: 600;
+}
+
+.article-card p {
+    max-width: 90%;
+
+    color: #696D68;
+
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.card-open {
+    width: 29px;
+    height: 29px;
+
+    display: grid;
+    place-items: center;
+
+    align-self: flex-end;
+
+    margin-top: auto;
+
+    border: 1.5px solid #4A4D49;
+    border-radius: var(--raio-total);
+
+    background-color: var(--cor-fundo);
+    color: #282B28;
+
+    font-size: 19px;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.card-open:hover {
+    background-color: var(--cor-verde-escuro);
+    border-color: var(--cor-verde-escuro);
+    color: #FFFFFF;
+}
+
+.empty-message {
+    grid-column: 1 / -1;
+
+    padding: 30px 0;
+
+    color: var(--cor-texto-secundario);
+    text-align: center;
+}
+
+.article-card {
+    --accent: var(--cor-roxo);
+
+    min-height: 145px;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 17px 16px 14px;
+
+    border: 1px solid #E0E1DE;
+    border-top: 4px solid var(--accent);
+    border-radius: 19px;
+
+    background-color: var(--cor-fundo);
+
+    box-shadow: var(--sombra-card);
+
+    animation: cardEntrance 0.4s ease backwards;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.article-card:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.article-card:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.article-card:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+.article-card:nth-child(5) {
+    animation-delay: 0.4s;
+}
+
+.article-card:nth-child(6) {
+    animation-delay: 0.5s;
+}
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ========================================
+   12. PAGINAÇÃO
+======================================== */
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    margin-top: auto;
+    padding-top: 28px;
+
+    font-size: 11px;
+}
+
+.pagination button {
+    border: none;
+
+    background: transparent;
+    color: #555555;
+
+    font-size: 18px;
+}
+
+.pagination button:disabled {
+    opacity: 0.2;
+    cursor: default;
+}
+
+
+/* ========================================
+   13. MODAL DE ARTIGOS
+======================================== */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+
+    display: grid;
+    place-items: center;
+
+    padding: 20px;
+
+    background: rgba(0, 0, 0, 0.52);
+}
+
+.article-modal {
+    position: relative;
+
+    width: min(510px, 100%);
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    border-radius: 24px;
+
+    background-color: var(--cor-fundo);
+
+    box-shadow: var(--sombra-modal);
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 2;
+
+    width: 34px;
+    height: 34px;
+
+    display: grid;
+    place-items: center;
+
+    border: 2px solid #FFFFFF;
+    border-radius: var(--raio-total);
+
+    background: rgba(30, 30, 30, 0.2);
+    color: #FFFFFF;
+
+    font-size: 24px;
+}
+
+.modal-cover {
+    height: 220px;
+
+    overflow: hidden;
+}
+
+.modal-cover img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.modal-content {
+    padding: 24px 28px 28px;
+}
+
+.modal-content h2 {
+    margin: 12px 0 7px;
+
+    font-size: 21px;
+    line-height: 1.3;
+}
+
+.modal-reading-time {
+    margin-bottom: 15px;
+
+    color: #686B67;
+    font-size: 11px;
+}
+
+.modal-description {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.preview-lines {
+    display: grid;
+    gap: 7px;
+
+    margin: 17px 0 20px;
+}
+
+.preview-lines span {
+    height: 5px;
+
+    border-radius: var(--raio-pequeno);
+
+    background-color: #D9D9D7;
+}
+
+.preview-lines span:last-child {
+    width: 72%;
+}
+
+.primary-button {
+    display: block;
+
+    margin: 0 auto;
+    padding: 11px 22px;
+
+    border: none;
+    border-radius: 24px;
+
+    background-color: var(--cor-roxo);
+    color: #FFFFFF;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.primary-button:hover {
+    background-color: #511647;
+}
+
+
+/* ========================================
+   14. ARTIGO COMPLETO
+======================================== */
+
+.full-article {
+    min-height: calc(100vh - 64px);
+}
+
+.article-header {
+    min-height: 230px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    padding: 25px 40px 35px;
+
+    border-radius: 0 0 22px 22px;
+
+    background-color: var(--cor-verde-escuro);
+    color: #FFFFFF;
+}
+
+.article-back {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 28px;
+
+    border: none;
+
+    background: transparent;
+    color: #FFFFFF;
+
+    font-size: 13px;
+}
+
+.article-header .category-tag {
+    margin-bottom: 12px;
+}
+
+.article-reading-time,
+.article-source {
+    margin-top: 5px;
+
+    font-size: 11px;
+    opacity: 0.85;
+}
+
+.article-body {
+    max-width: 1100px;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(240px, 0.8fr)
+        minmax(0, 1.2fr);
+
+    gap: 35px;
+
+    margin: 30px auto;
+    padding: 0 30px;
+}
+
+.article-cover {
+    position: relative;
+
+    height: 350px;
+    min-height: 300px;
+
+    overflow: hidden;
+
+    border-radius: 18px;
+}
+
+.article-cover img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.article-text h2 {
+    margin-bottom: 18px;
+
+    font-size: 22px;
+    line-height: 1.4;
+}
+
+.article-text p {
+    margin-bottom: 15px;
+
+    font-size: 13px;
+    line-height: 1.8;
+
+    color: #343734;
+}
+
+.article-text blockquote {
+    margin-top: 25px;
+    padding: 15px;
+
+    border-left: 4px solid var(--cor-roxo);
+    border-radius: 4px;
+
+    background-color: #C3A7BD;
+    color: #3B2638;
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* ========================================
+   15. NAVEGAÇÃO MOBILE
+======================================== */
+
+.mobile-navigation {
+    display: none;
+}
+
+
+/* ========================================
+   16. TABLETS
+======================================== */
+
+@media (max-width: 900px) {
+
+    .sidebar {
+        width: 160px;
+        min-width: 160px;
+    }
+
+    .main-content {
+        width: calc(100% - 160px);
+    }
+
+    .library-page {
+        padding: 28px 24px 18px;
+    }
+
+    .article-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .article-body {
+        grid-template-columns:
+            minmax(200px, 0.8fr)
+            minmax(0, 1.2fr);
+
+        gap: 24px;
+    }
+}
+
+
+/* ========================================
+   17. DISPOSITIVOS MÓVEIS
+======================================== */
+
+@media (max-width: 620px) {
+
+    body {
+        min-height: 100vh;
+
+        padding-bottom: 65px;
+
+        background-color: #F4F5F3;
+    }
+
+    .app {
+        display: block;
+
+        min-height: 100vh;
+        padding-bottom: 0;
+    }
+
+    .sidebar,
+    .desktop-header {
+        display: none;
+    }
+
+    .main-content {
+        width: 100%;
+    }
+
+    .library-page {
+        min-height: calc(100vh - 65px);
+
+        padding: 0 18px 18px;
+    }
+
+
+    /* Cabeçalho mobile */
+
+    .mobile-header {
+        height: 56px;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        margin: 0 -18px 20px;
+        padding: 0 20px;
+
+        background: linear-gradient(
+            110deg,
+            var(--cor-verde-escuro),
+            var(--cor-verde-claro)
+        );
+
+        color: #FFFFFF;
+    }
+
+    .mobile-header .back-button {
+        font-size: 23px;
+    }
+
+    .mobile-header .profile-avatar {
+        width: 32px;
+        height: 32px;
+    }
+
+
+    /* Título */
+
+    .page-heading {
+        max-width: none;
+
+        margin: 0 auto 14px;
+
+        text-align: left;
+    }
+
+    .page-heading h1 {
+        font-size: 20px;
+        letter-spacing: -0.3px;
+    }
+
+
+    /* Pesquisa */
+
+    .search-form {
+        max-width: none;
+        min-height: 42px;
+
+        margin-bottom: 20px;
+        padding: 0 14px;
+    }
+
+    .search-form input {
+        height: 38px;
+        font-size: 12px;
+    }
+
+
+    /* Filtros */
+
+    .filters {
+    width: 100%;
+    max-width: none;
+
+    gap: 7px;
+    margin: 12px 0 18px;
+}
+
+    .filter {
+        padding: 6px 12px;
+        font-size: 10px;
+    }
+
+
+    /* Cards */
+
+    .article-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 13px;
+    }
+
+    .article-card {
+        min-height: 122px;
+
+        padding: 13px 14px 12px;
+
+        border-radius: 17px;
+    }
+
+    .article-card h2 {
+        margin: 8px 0 4px;
+        font-size: 13px;
+    }
+
+    .article-card p {
+        max-width: 80%;
+        font-size: 11px;
+    }
+
+    .card-open {
+        width: 28px;
+        height: 28px;
+    }
+
+
+    /* Paginação */
+
+    .pagination {
+        margin-top: 25px;
+        padding: 8px 0;
+    }
+
+
+    /* Navegação inferior */
+
+    .mobile-navigation {
+        position: fixed;
+
+        z-index: 1000;
+
+        bottom: 0;
+        left: 0;
+        right: 0;
+
+        height: 64px;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+
+        background-color: #FFFFFF;
+        border-top: 1px solid var(--cor-borda);
+    }
+
+    .mobile-navigation a {
+        flex: 1;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+
+        color: #70736F;
+        font-size: 10px;
+    }
+
+    .mobile-navigation a span {
+        font-size: 19px;
+        line-height: 1;
+    }
+
+    .mobile-navigation a.selected {
+        color: var(--cor-verde-escuro);
+        font-weight: 700;
+    }
+
+
+    /* Modal mobile */
+
+    .modal-overlay {
+        padding: 16px;
+    }
+
+    .article-modal {
+        width: min(100%, 360px);
+        max-height: 88vh;
+
+        border-radius: 20px;
+    }
+
+    .modal-cover,
+    .modal-cover img {
+        height: 170px;
+    }
+
+    .modal-content {
+        padding: 14px 18px 20px;
+    }
+
+    .modal-content h2 {
+        margin: 8px 0 5px;
+        font-size: 16px;
+    }
+
+    .modal-description {
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .modal-reading-time {
+        margin-bottom: 10px;
+        font-size: 10px;
+    }
+
+    .preview-lines {
+        margin: 12px 0 14px;
+        gap: 5px;
+    }
+
+    .preview-lines span {
+        height: 4px;
+    }
+
+    .primary-button {
+        padding: 9px 17px;
+        font-size: 11px;
+    }
+
+
+    /* Artigo mobile */
+
+    .full-article {
+        min-height: calc(100vh - 65px);
+    }
+
+    .article-header {
+        min-height: 200px;
+
+        padding: 20px 22px 30px;
+
+        border-radius: 0 0 20px 20px;
+    }
+
+    .article-back {
+        margin-bottom: 25px;
+    }
+
+    .article-header h1 {
+        font-size: 24px;
+    }
+
+    .article-body {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+
+        margin: 15px auto;
+        padding: 0 12px;
+    }
+
+    .article-cover {
+        height: 260px;
+        min-height: 260px;
+    }
+
+    .article-text h2 {
+        margin-bottom: 12px;
+        font-size: 18px;
+    }
+
+    .article-text p {
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .article-text blockquote {
+        font-size: 10px;
+    }
+
+    .mobile-navigation.article-hidden {
+        display: none;
+    }
+}
+
+
+/* ========================================
+   18. TELAS PEQUENAS
+======================================== */
+
+@media (max-width: 360px) {
+
+    .library-page {
+        padding: 0 16px 16px;
+    }
+
+    .page-heading h1 {
+        font-size: 19px;
+    }
+
+    .filters {
+        gap: 5px;
+    }
+
+    .filter {
+        padding: 5px 9px;
+        font-size: 9px;
+    }
+
+    .article-card {
+        padding: 12px;
+    }
+
+    .article-card h2 {
+        font-size: 12px;
+    }
+
+    .modal-content {
+        padding: 12px 15px 18px;
+    }
+}
+
+
+/* ========================================
+   19. ACESSIBILIDADE E MOVIMENTO
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* ========================================
+   CABEÇALHO DESKTOP — LARGURA TOTAL
+======================================== */
+
+.app {
+    display: block;
+    width: 100%;
+    min-height: 100vh;
+}
+
+
+/* Animação do gradiente */
+@keyframes gradienteCabecalho {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Marca do cabeçalho */
+.desktop-header .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+/* Nome Nexo */
+.desktop-header .brand-name {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+/* Imagem da marca */
+.desktop-header .brand-leaf {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.desktop-header .logo {
+    width: 38px;
+    height: 38px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* Avatar */
+.desktop-header .profile-avatar {
+    flex-shrink: 0;
+}
+
+
+/* ========================================
+   LAYOUT ABAIXO DO CABEÇALHO
+======================================== */
+
+.page-layout {
+    display: flex;
+    width: 100%;
+    min-height: calc(100vh - 64px);
+}
+
+/* Sidebar */
+.page-layout .sidebar {
+    flex: 0 0 240px;
+    min-height: calc(100vh - 64px);
+}
+
+/* Conteúdo */
+.page-layout .main-content {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+}
+
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 768px) {
+
+    .desktop-header {
+        display: none;
+    }
+
+    .page-layout {
+        display: block;
+        min-height: 100vh;
+    }
+
+    .page-layout .sidebar {
+        display: none;
+    }
+
+    .page-layout .main-content {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .mobile-header {
+        display: flex;
+    }
+
+}

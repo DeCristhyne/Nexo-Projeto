@@ -1,0 +1,1244 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+
+/* ========================================
+   1. CONFIGURAÇÕES GERAIS
+======================================== */
+
+:root {
+    --fonte-principal: "DM Sans", sans-serif;
+    --fonte-secundaria: "Inter", sans-serif;
+
+    --cor-verde-escuro: #254A32;
+    --cor-verde-claro: #70B875;
+    --cor-verde-medio: #2C732C;
+    --cor-roxo: #59264F;
+
+    --cor-texto: #202023;
+    --cor-texto-secundario: #62626A;
+    --cor-texto-muted: #777A76;
+
+    --cor-fundo: #FFFFFF;
+    --cor-menu: #F3F3F3;
+    --cor-card: #FFFFFF;
+    --cor-borda: #D8D8D8;
+
+    --cor-verde-claro-fundo: #EFF7EF;
+    --cor-verde-borda: #DCE9DF;
+    --cor-fundo-mobile: #F4F5F3;
+
+    --cor-erro: #B42318;
+    --cor-foco: #2468B4;
+
+    --raio-pequeno: 8px;
+    --raio-medio: 12px;
+    --raio-grande: 16px;
+    --raio-card: 19px;
+    --raio-total: 999px;
+
+    --sombra-card: 0 2px 2px rgba(0, 0, 0, 0.09);
+    --sombra-card-hover: 0 7px 16px rgba(0, 0, 0, 0.1);
+    --sombra-modal: 0 18px 55px rgba(0, 0, 0, 0.25);
+
+    --largura-sidebar: 240px;
+    --altura-header: 64px;
+    --altura-mobile-header: 56px;
+    --altura-mobile-nav: 64px;
+}
+
+
+/* ========================================
+   2. RESET E ACESSIBILIDADE
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow-y: auto;
+}
+
+body {
+    min-height: 100vh;
+    font-family: var(--fonte-principal);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--cor-texto);
+    background-color: var(--cor-fundo);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--cor-foco);
+    outline-offset: 4px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* ========================================
+   3. ESTRUTURA PRINCIPAL
+======================================== */
+
+.app {
+    display: block;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.page-layout {
+    display: flex;
+    width: 100%;
+    min-height: calc(100vh - var(--altura-header));
+}
+
+.main-content {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+}
+
+
+/* ========================================
+   4. CABEÇALHO DESKTOP
+======================================== */
+
+.desktop-header {
+    width: 100%;
+    min-height: var(--altura-header);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 8px 32px;
+
+    background: linear-gradient(
+        110deg,
+        #9b29b8,
+        #59264F,
+        #986ab3,
+        #59264F,
+        #59264F
+    );
+
+    background-size: 300% 300%;
+    animation: gradienteCabecalho 14s ease infinite;
+
+    color: #FFFFFF;
+}
+
+@keyframes gradienteCabecalho {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+/* LOGO E TÍTULO NEXO */
+
+/* LOGO E NOME NEXO */
+
+.desktop-header .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.desktop-header .logo h1 {
+    font-family: var(--fonte-secundaria);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.desktop-header .logo-simbolo {
+    width: 32px;
+    height: 32px;
+    display: block;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+/* FOTO DE PERFIL */
+.desktop-header .foto-perfil {
+    width: 36px;
+    height: 36px;
+    display: block;
+    border-radius: var(--raio-total);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.desktop-header .foto-perfil img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ========================================
+   5. MENU LATERAL
+======================================== */
+
+.page-layout .sidebar {
+    flex: 0 0 var(--largura-sidebar);
+
+    min-height: calc(100vh - var(--altura-header));
+
+    padding: 24px 12px;
+
+    background-color: var(--cor-menu);
+
+    /* Sem linha divisória entre menu e conteúdo */
+    border-right: none;
+}
+
+.sidebar-title {
+    margin-bottom: 16px;
+    padding-left: 12px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.nav-item {
+    min-height: 40px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 8px 12px;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    border-left: 3px solid transparent;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+
+/* ÍCONES SVG */
+
+.nav-item svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+
+/* ÍCONES ALTERNATIVOS */
+
+.nav-icon {
+    width: 20px;
+    height: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    font-size: 20px;
+    color: #4C514C;
+}
+
+
+/* INTERAÇÕES DO MENU */
+
+.nav-item:hover {
+    background-color: #E7E7E7;
+}
+
+.nav-item.active {
+    background-color: #E5E5E5;
+    border-left-color: var(--cor-roxo);
+    font-weight: 700;
+}
+
+
+/* ========================================
+   6. PÁGINA DE PROFISSIONAIS
+======================================== */
+
+.professionals-page {
+    width: 100%;
+    min-height: calc(100vh - var(--altura-header));
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 32px;
+}
+
+
+/* ========================================
+   7. CABEÇALHO MOBILE
+======================================== */
+
+.mobile-header {
+    display: none;
+}
+
+
+/* ========================================
+   8. TÍTULO DA PÁGINA
+======================================== */
+
+.page-heading {
+    width: 100%;
+    max-width: 760px;
+
+    margin: 0 auto 16px;
+
+    text-align: left;
+}
+
+
+
+
+/* ========================================
+   9. INTRODUÇÃO DOS PROFISSIONAIS
+======================================== */
+
+.professionals-intro {
+    width: 100%;
+    max-width: 760px;
+
+    margin: 0 auto 40px;
+
+    font-size: 23px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    color: var(--cor-texto);
+}
+
+.professionals-intro strong {
+    color: var(--cor-verde-medio);
+}
+
+
+/* ========================================
+   10. CARDS DOS PROFISSIONAIS
+======================================== */
+
+.professionals-grid {
+    width: 100%;
+    max-width: 1100px;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 24px;
+    align-items: start;
+
+    margin: 0 auto;
+}
+
+.professional-card {
+    min-width: 0;
+
+    padding: 20px 16px 16px;
+
+    border: 1px solid #E0E1DE;
+    border-top: 5px solid var(--cor-verde-escuro);
+    border-radius: var(--raio-card);
+
+    background-color: #FFFFFF;
+    box-shadow: var(--sombra-card);
+
+    animation: cardEntrance 0.4s ease backwards;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* CORES INDIVIDUAIS DOS CARDS */
+
+.professional-card:nth-child(6n + 1) {
+    border-top-color: #E6A23C;
+}
+
+.professional-card:nth-child(6n + 2) {
+    border-top-color: #df76c6;
+}
+
+.professional-card:nth-child(6n + 3) {
+    border-top-color: #5486B5;
+}
+
+/* ENTRADA DOS CARDS */
+
+.professional-card:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.professional-card:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.professional-card:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+.professional-card:nth-child(5) {
+    animation-delay: 0.4s;
+}
+
+.professional-card:nth-child(6) {
+    animation-delay: 0.5s;
+}
+
+
+/* ========================================
+   11. INFORMAÇÕES DOS PROFISSIONAIS
+======================================== */
+
+.professional-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 20px;
+}
+
+
+/* FOTO DO PROFISSIONAL */
+
+.professional-avatar {
+    width: 54px;
+    height: 54px;
+
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background-color: #E6EEE4;
+    color: var(--cor-verde-escuro);
+
+    font-weight: 600;
+    overflow: hidden;
+}
+
+.professional-avatar img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+
+/* NOME E ESPECIALIDADE */
+
+.professional-info h2 {
+    margin-bottom: 5px;
+
+    font-family: var(--fonte-principal);
+    font-size: 17px;
+    font-weight: 600;
+
+    line-height: 1.4;
+}
+
+.professional-info p {
+    font-size: 14px;
+    line-height: 1.4;
+
+    color: #696D68;
+}
+
+
+/* ========================================
+   12. HORÁRIOS DISPONÍVEIS
+======================================== */
+
+.schedule-label {
+    margin-bottom: 7px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    color: var(--cor-texto);
+}
+
+.schedule-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+
+/* BOTÕES DE HORÁRIOS */
+
+.schedule-button {
+    flex: 1;
+
+    min-height: 38px;
+
+    white-space: nowrap;
+
+    padding: 8px 9px;
+
+    border: 1px solid var(--cor-verde-escuro);
+    border-radius: var(--raio-total);
+
+    background-color: #FFFFFF;
+    color: var(--cor-texto);
+
+    font-size: 13px;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+
+/* HORÁRIO SELECIONADO */
+
+.schedule-button:hover,
+.schedule-button.active,
+.schedule-button[aria-pressed="true"] {
+    background-color: var(--cor-verde-escuro);
+    border-color: var(--cor-verde-escuro);
+    color: #FFFFFF;
+}
+
+
+/* ========================================
+   13. BOTÃO DE AGENDAMENTO
+======================================== */
+
+.appointment-button {
+    min-height: 40px;
+
+    display: block;
+
+    margin: 16px auto 0;
+    padding: 9px 18px;
+
+    border: 1px solid var(--cor-verde-escuro);
+    border-radius: var(--raio-total);
+
+    background-color: var(--cor-verde-escuro);
+    color: #FFFFFF;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.appointment-button:hover {
+    background-color: #1D3D28;
+}
+
+.appointment-button:active {
+    transform: scale(0.98);
+}
+
+
+/* ========================================
+   14. MENSAGENS DE RETORNO
+======================================== */
+
+.appointment-feedback {
+    font-size: 13px;
+
+    text-align: center;
+    line-height: 1.5;
+
+    color: var(--cor-roxo);
+}
+
+.appointment-feedback:not(:empty) {
+    margin-top: 12px;
+}
+
+.appointment-feedback.success {
+    color: var(--cor-verde-escuro);
+    font-weight: 600;
+}
+
+
+/* ========================================
+   15. ANIMAÇÕES
+======================================== */
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ========================================
+   16. EFEITO HOVER DOS CARDS
+======================================== */
+
+@media (hover: hover) and (pointer: fine) {
+    .professional-card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--sombra-card-hover);
+    }
+}
+
+
+/* ========================================
+   17. MODAL DE AGENDAMENTO
+======================================== */
+
+.appointment-modal {
+    position: fixed;
+    inset: 0;
+
+    z-index: 20;
+
+    width: calc(100% - 36px);
+    max-width: 420px;
+
+    height: fit-content;
+    max-height: 90vh;
+
+    margin: auto;
+    overflow-y: auto;
+
+    padding: 26px;
+
+    border: none;
+    border-radius: 20px;
+
+    background-color: #FFFFFF;
+    color: var(--cor-texto);
+
+    box-shadow: var(--sombra-modal);
+}
+
+.appointment-modal[open] {
+    animation: cardEntrance 0.25s ease;
+}
+
+.appointment-modal::backdrop {
+    background: rgba(0, 0, 0, 0.45);
+}
+
+
+/* TÍTULO DO MODAL */
+
+.appointment-modal h2 {
+    margin-bottom: 12px;
+
+    font-size: 20px;
+    font-weight: 600;
+
+    color: var(--cor-verde-escuro);
+}
+
+.appointment-modal p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* DETALHES DO AGENDAMENTO */
+
+.modal-details {
+    margin: 20px 0;
+    padding: 16px;
+
+    border-radius: var(--raio-medio);
+    background-color: var(--cor-verde-claro-fundo);
+}
+
+.modal-details p {
+    margin-bottom: 8px;
+}
+
+.modal-details p:last-child {
+    margin-bottom: 0;
+
+    color: var(--cor-verde-escuro);
+    font-weight: 600;
+}
+
+
+/* OBSERVAÇÃO DO MODAL */
+
+.appointment-modal .modal-note {
+    font-size: 12px;
+    color: var(--cor-texto-muted);
+}
+
+
+/* ========================================
+   18. BOTÕES DO MODAL
+======================================== */
+
+.modal-actions {
+    display: flex;
+    gap: 12px;
+
+    margin-top: 22px;
+}
+
+.modal-actions button {
+    flex: 1;
+
+    min-height: 44px;
+    padding: 10px;
+
+    border-radius: var(--raio-total);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+
+/* CANCELAR */
+
+#cancelAppointment {
+    border: 1px solid var(--cor-verde-escuro);
+    background-color: #FFFFFF;
+    color: var(--cor-verde-escuro);
+}
+
+#cancelAppointment:hover {
+    background-color: var(--cor-verde-claro-fundo);
+}
+
+
+/* CONFIRMAR */
+
+#confirmAppointment {
+    border: 1px solid var(--cor-verde-escuro);
+    background-color: var(--cor-verde-escuro);
+    color: #FFFFFF;
+}
+
+#confirmAppointment:hover {
+    background-color: #1D3D28;
+}
+
+
+/* ========================================
+   19. NAVEGAÇÃO MOBILE
+======================================== */
+
+.mobile-navigation {
+    display: none;
+}
+
+
+/* ========================================
+   20. TABLETS
+======================================== */
+
+@media (max-width: 1000px) {
+
+    :root {
+        --largura-sidebar: 190px;
+    }
+
+    .page-layout .sidebar {
+        flex-basis: var(--largura-sidebar);
+    }
+
+    .professionals-page {
+        padding: 28px 24px 24px;
+    }
+
+    .professionals-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .professionals-intro {
+        font-size: 21px;
+        margin-bottom: 30px;
+    }
+}
+
+
+/* ========================================
+   21. DISPOSITIVOS MÓVEIS
+======================================== */
+
+@media (max-width: 620px) {
+
+    body {
+        min-height: 100vh;
+        padding-bottom: var(--altura-mobile-nav);
+        background-color: var(--cor-fundo-mobile);
+    }
+
+    .app {
+        display: block;
+        min-height: 100vh;
+        padding-bottom: 0;
+    }
+
+
+    /* ESCONDER ELEMENTOS DESKTOP */
+
+    .desktop-header,
+    .page-layout .sidebar {
+        display: none;
+    }
+
+
+    /* ESTRUTURA */
+
+    .page-layout {
+        display: block;
+        min-height: 100vh;
+    }
+
+    .main-content {
+        width: 100%;
+        min-width: 0;
+    }
+
+
+    /* PÁGINA */
+
+    .professionals-page {
+        width: 100%;
+
+        min-height: calc(100vh - var(--altura-mobile-nav));
+        min-height: calc(100dvh - var(--altura-mobile-nav));
+
+        padding: 0 18px 24px;
+    }
+
+
+    /* CABEÇALHO MOBILE */
+
+    .mobile-header {
+        width: auto;
+        min-height: var(--altura-mobile-header);
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        gap: 14px;
+
+        margin: 0 -18px 20px;
+        padding: 0 20px;
+
+        background: linear-gradient(
+            110deg,
+            var(--cor-verde-escuro),
+            var(--cor-verde-claro)
+        );
+
+        color: #FFFFFF;
+    }
+
+    .mobile-header h1 {
+        flex: 1;
+
+        font-family: var(--fonte-principal);
+        font-size: 17px;
+        font-weight: 500;
+    }
+
+    .mobile-header .back-button {
+        min-width: 32px;
+        min-height: 44px;
+
+        display: flex;
+        align-items: center;
+
+        font-size: 23px;
+    }
+
+    .mobile-header .profile-avatar,
+    .mobile-header .foto-perfil {
+        width: 32px;
+        height: 32px;
+        flex-shrink: 0;
+    }
+
+    .mobile-header .foto-perfil {
+        overflow: hidden;
+        border-radius: 50%;
+    }
+
+    .mobile-header .foto-perfil img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+
+    /* TÍTULO */
+
+    .page-heading {
+        max-width: none;
+        margin: 0 auto 14px;
+        text-align: left;
+    }
+
+    .page-heading h1 {
+        font-size: 20px;
+        letter-spacing: -0.3px;
+    }
+
+
+    /* INTRODUÇÃO */
+
+    .professionals-intro {
+        max-width: none;
+        margin: 18px 0 26px;
+
+        font-size: 20px;
+        line-height: 1.45;
+    }
+
+
+    /* CARDS */
+
+    .professionals-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .professional-card {
+        padding: 16px 14px;
+        border-radius: 17px;
+    }
+
+    .professional-info {
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+
+    .professional-avatar {
+        width: 52px;
+        height: 52px;
+    }
+
+    .professional-info h2 {
+        font-size: 16px;
+    }
+
+    .professional-info p {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+
+    /* HORÁRIOS */
+
+    .schedule-label {
+        margin-bottom: 8px;
+    }
+
+    .schedule-options {
+        gap: 8px;
+    }
+
+    .schedule-button {
+        min-height: 40px;
+        padding: 9px 8px;
+        font-size: 13px;
+    }
+
+
+    /* AGENDAMENTO */
+
+    .appointment-button {
+        min-height: 44px;
+        margin-top: 14px;
+        padding: 10px 22px;
+    }
+
+
+    /* MENSAGENS */
+
+    .appointment-feedback {
+        font-size: 12px;
+    }
+
+
+    /* MODAL */
+
+    .appointment-modal {
+        width: calc(100% - 32px);
+
+        max-width: 420px;
+        max-height: 88vh;
+
+        padding: 22px;
+        border-radius: 20px;
+    }
+
+    .appointment-modal h2 {
+        font-size: 19px;
+    }
+
+    .appointment-modal p {
+        font-size: 13px;
+    }
+
+    .modal-details {
+        padding: 14px;
+    }
+
+    .modal-actions {
+        gap: 10px;
+    }
+
+    .modal-actions button {
+        min-height: 44px;
+        font-size: 13px;
+    }
+
+
+    /* MENU INFERIOR */
+
+    .mobile-navigation {
+        position: fixed;
+        z-index: 1000;
+
+        bottom: 0;
+        left: 0;
+        right: 0;
+
+        height: calc(
+            var(--altura-mobile-nav) + env(safe-area-inset-bottom, 0px)
+        );
+
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+
+        background-color: #FFFFFF;
+        border-top: 1px solid var(--cor-borda);
+    }
+
+    .mobile-navigation a {
+        flex: 1;
+
+        min-width: 0;
+        min-height: 44px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        gap: 4px;
+
+        color: #70736F;
+        font-size: 10px;
+    }
+
+    .mobile-navigation a span {
+        font-size: 19px;
+        line-height: 1;
+    }
+
+    .mobile-navigation a svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+    }
+
+    .mobile-navigation a.selected {
+        color: var(--cor-verde-escuro);
+        font-weight: 700;
+    }
+
+    /* Avatar no mesmo padrão da Biblioteca */
+
+    .mobile-navigation .foto-perfil {
+        width: 30px;
+        height: 30px;
+
+        flex: 0 0 30px;
+
+        display: block;
+        overflow: hidden;
+
+        border-radius: 50%;
+    }
+
+    .mobile-navigation .foto-perfil img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+
+/* ========================================
+   22. CELULARES MENORES
+======================================== */
+
+@media (max-width: 360px) {
+
+    .professionals-page {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .mobile-header {
+        margin-right: -12px;
+        margin-left: -12px;
+
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .professionals-intro {
+        font-size: 19px;
+    }
+
+    .professional-card {
+        padding: 14px 12px;
+    }
+
+    .professional-info {
+        gap: 9px;
+    }
+
+    .professional-info h2 {
+        font-size: 15px;
+    }
+
+    .professional-info p {
+        font-size: 12px;
+    }
+
+    .schedule-options {
+        gap: 5px;
+    }
+
+    .schedule-button {
+        padding-right: 5px;
+        padding-left: 5px;
+        font-size: 12px;
+    }
+
+    .appointment-modal {
+        padding: 18px;
+    }
+
+    .modal-actions {
+        gap: 8px;
+    }
+
+    .modal-actions button {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .mobile-navigation a {
+        font-size: 10px;
+    }
+}
+
+
+/* ========================================
+   23. ACESSIBILIDADE E MOVIMENTO
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

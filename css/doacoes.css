@@ -1,0 +1,1032 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+
+/* ========================================
+   1. CONFIGURAÇÕES GERAIS
+======================================== */
+
+:root {
+    --fonte-principal: "DM Sans", sans-serif;
+    --fonte-secundaria: "Inter", sans-serif;
+
+    --cor-verde-escuro: #254A32;
+    --cor-verde-claro: #70B875;
+    --cor-verde-medio: #2C732C;
+    --cor-roxo: #59264F;
+
+    --cor-texto: #202023;
+    --cor-texto-secundario: #62626A;
+    --cor-texto-muted: #5F625E; /* contraste AA sobre branco */
+
+    --cor-fundo: #FFFFFF;
+    --cor-menu: #F3F3F3;
+    --cor-card: #FFFFFF;
+    --cor-borda: #D8D8D8;
+
+    --cor-verde-claro-fundo: #EFF7EF;
+    --cor-fundo-mobile: #F4F5F3;
+
+    --cor-foco: #2468B4;
+    --cor-branco: #FFFFFF;
+
+    --raio-pequeno: 8px;
+    --raio-medio: 12px;
+    --raio-grande: 16px;
+    --raio-card: 19px;
+    --raio-total: 999px;
+
+    --sombra-card: 0 2px 2px rgba(0, 0, 0, 0.09);
+    --sombra-card-hover: 0 7px 16px rgba(0, 0, 0, 0.1);
+
+    --largura-sidebar: 240px;
+    --altura-header: 64px;
+    --altura-mobile-header: 56px;
+    --altura-mobile-nav: 64px;
+}
+
+
+/* ========================================
+   2. RESET E ACESSIBILIDADE
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    min-height: 100vh;
+
+    font-family: var(--fonte-principal);
+    font-size: 14px;
+    line-height: 1.5;
+
+    color: var(--cor-texto);
+    background-color: var(--cor-fundo);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--cor-foco);
+    outline-offset: 3px;
+}
+
+main:focus {
+    outline: none;
+}
+
+/* Link "Pular para o conteúdo" */
+
+.skip-link {
+    position: absolute;
+    top: -60px;
+    left: 12px;
+    z-index: 2000;
+
+    padding: 10px 16px;
+
+    border-radius: var(--raio-pequeno);
+
+    background-color: var(--cor-verde-escuro);
+    color: #FFFFFF;
+
+    font-weight: 700;
+}
+
+.skip-link:focus {
+    top: 12px;
+}
+
+
+/* ========================================
+   3. ESTRUTURA PRINCIPAL
+======================================== */
+
+.page-layout {
+    display: flex;
+    width: 100%;
+    min-height: calc(100vh - var(--altura-header));
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* ========================================
+   4. CABEÇALHO DESKTOP
+======================================== */
+
+.topbar {
+    position: relative;
+    z-index: 100;
+
+    width: 100%;
+    min-height: var(--altura-header);
+
+    display: flex;
+    align-items: center;
+
+    background: linear-gradient(
+        110deg,
+        #9b29b8,
+        #59264F,
+        #986ab3,
+        #59264F,
+        #59264F
+    );
+
+    background-size: 300% 300%;
+    animation: gradienteCabecalho 14s ease infinite;
+
+    color: #FFFFFF;
+}
+
+@keyframes gradienteCabecalho {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.topbar-desktop {
+    width: 100%;
+    min-height: var(--altura-header);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 8px 32px;
+}
+
+/* Nome "Nexo" + logo à direita */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand span {
+    color: #FFFFFF;
+
+    font-family: var(--fonte-secundaria);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.brand img {
+    width: 32px;
+    height: 32px;
+
+    display: block;
+    flex-shrink: 0;
+
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+/* Foto de perfil */
+
+.profile-avatar {
+    width: 36px;
+    height: 36px;
+
+    display: block;
+    flex-shrink: 0;
+
+    overflow: hidden;
+    border-radius: var(--raio-total);
+
+    background-color: #EAEAEA;
+}
+
+.profile-avatar img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.topbar a:focus-visible {
+    outline-color: #FFFFFF;
+}
+
+
+/* ========================================
+   5. CABEÇALHO MOBILE
+======================================== */
+
+.topbar-mobile {
+    display: none;
+}
+
+
+/* ========================================
+   6. MENU LATERAL
+======================================== */
+
+.page-layout .sidebar {
+    flex: 0 0 var(--largura-sidebar);
+    width: var(--largura-sidebar);
+
+    min-height: calc(100vh - var(--altura-header));
+
+    padding: 24px 12px;
+
+    background-color: var(--cor-menu);
+}
+
+.sidebar-title {
+    margin-bottom: 16px;
+    padding-left: 12px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    color: var(--cor-texto);
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sidebar-nav a {
+    min-height: 40px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 8px 12px;
+
+    color: var(--cor-texto);
+
+    font-size: 13px;
+    font-weight: 500;
+
+    border-left: 3px solid transparent;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.sidebar-nav a:focus-visible {
+    outline-offset: -3px;
+}
+
+.sidebar-nav a:hover {
+    background-color: #E7E7E7;
+}
+
+.sidebar-nav a.selected {
+    background-color: #E5E5E5;
+    border-left-color: var(--cor-roxo);
+    font-weight: 700;
+}
+
+
+/* ========================================
+   7. ÍCONES SVG
+======================================== */
+
+.nav-icon {
+    width: 20px;
+    height: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    color: #4C514C;
+}
+
+.nav-icon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+
+/* ========================================
+   8. CONTEÚDO PRINCIPAL
+======================================== */
+
+.donation-page {
+    width: 100%;
+    min-height: calc(100vh - var(--altura-header));
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 32px;
+
+    background-color: var(--cor-fundo);
+}
+
+
+/* ========================================
+   9. APRESENTAÇÃO
+======================================== */
+
+.hero-section {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 38px 42px;
+    margin-bottom: 46px;
+
+    text-align: center;
+
+    background: linear-gradient(
+        120deg,
+        rgba(112, 184, 117, 0.12),
+        rgba(89, 38, 79, 0.08)
+    );
+
+    border-radius: 20px;
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 720px;
+}
+
+.hero-eyebrow,
+.section-eyebrow {
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: var(--cor-roxo);
+
+    font-family: var(--fonte-secundaria);
+    font-size: 13px;
+    font-weight: 700;
+
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.section-title {
+    max-width: 680px;
+
+    margin: 0 auto 16px;
+
+    color: var(--cor-verde-escuro);
+
+    font-family: var(--fonte-principal);
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.section-title span {
+    color: var(--cor-roxo);
+}
+
+.hero-description {
+    max-width: 580px;
+
+    margin: 0 auto;
+
+    color: var(--cor-texto-muted);
+
+    font-family: var(--fonte-secundaria);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* ========================================
+   10. SEÇÃO DE CAMPANHAS
+======================================== */
+
+.campaign-section {
+    width: 100%;
+}
+
+.campaign-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 26px;
+}
+
+.campaign-heading h2 {
+    color: var(--cor-verde-escuro);
+
+    font-size: 24px;
+    font-weight: 700;
+}
+
+
+/* ========================================
+   11. LISTA E CARDS
+======================================== */
+
+.campaign-list {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    align-items: stretch;
+    gap: 24px;
+}
+
+.campaign-card {
+    min-width: 0;
+    min-height: 350px;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: var(--cor-card);
+
+    border: 1px solid #E0E1DE;
+    border-top: 5px solid var(--cor-verde-claro);
+    border-radius: var(--raio-card);
+
+    box-shadow: var(--sombra-card);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.campaign-card:nth-child(6n + 1) { border-top-color: #ec9735; }
+.campaign-card:nth-child(6n + 2) { border-top-color: #fcff5d; }
+.campaign-card:nth-child(6n + 3) { border-top-color: #986AB3; }
+.campaign-card:nth-child(6n + 4) { border-top-color: #E6A23C; }
+.campaign-card:nth-child(6n + 5) { border-top-color: #; }
+.campaign-card:nth-child(6n + 6) { border-top-color: #5486B5; }
+
+.campaign-card-content {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 24px;
+}
+
+.campaign-category {
+    display: inline-block;
+    align-self: flex-start;
+
+    margin-bottom: 14px;
+    padding: 6px 10px;
+
+    border-radius: var(--raio-total);
+
+    background-color: var(--cor-verde-claro-fundo);
+    color: var(--cor-verde-escuro);
+
+    font-family: var(--fonte-secundaria);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.campaign-card h3 {
+    margin-bottom: 12px;
+
+    color: var(--cor-verde-escuro);
+
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.campaign-card p {
+    margin-bottom: 24px;
+
+    color: var(--cor-texto-muted);
+
+    font-family: var(--fonte-secundaria);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* ========================================
+   12. BARRA DE PROGRESSO
+======================================== */
+
+.campaign-progress {
+    margin-top: auto;
+    margin-bottom: 22px;
+}
+
+.progress-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 9px;
+
+    color: var(--cor-texto-muted);
+
+    font-family: var(--fonte-secundaria);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.campaign-percent {
+    color: var(--cor-roxo);
+    font-weight: 700;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 9px;
+
+    overflow: hidden;
+
+    background-color: #E9E9E9;
+    border-radius: var(--raio-total);
+}
+
+.progress-fill {
+    width: 0;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        var(--cor-verde-claro),
+        var(--cor-verde-escuro)
+    );
+
+    border-radius: inherit;
+
+    transition: width 0.6s ease;
+}
+
+
+/* ========================================
+   13. RODAPÉ DOS CARDS E BOTÃO
+======================================== */
+
+.campaign-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    padding-top: 18px;
+
+    border-top: 1px solid #EEEEEE;
+}
+
+.campaign-value {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.campaign-value strong {
+    color: var(--cor-verde-escuro);
+
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.campaign-value span {
+    color: var(--cor-texto-muted);
+
+    font-family: var(--fonte-secundaria);
+    font-size: 11px;
+}
+
+.donate-button {
+    min-height: 44px;
+
+    padding: 11px 17px;
+
+    flex-shrink: 0;
+
+    border: 1px solid var(--cor-roxo);
+    border-radius: var(--raio-total);
+
+    background-color: var(--cor-roxo);
+    color: var(--cor-branco);
+
+    font-family: var(--fonte-principal);
+    font-size: 13px;
+    font-weight: 700;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.donate-button:hover {
+    background-color: var(--cor-verde-escuro);
+    border-color: var(--cor-verde-escuro);
+
+    transform: translateY(-2px);
+}
+
+.donate-button:active {
+    transform: scale(0.98);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .campaign-card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--sombra-card-hover);
+    }
+}
+
+
+/* ========================================
+   14. NAVEGAÇÃO INFERIOR (oculta no desktop)
+======================================== */
+
+.footer-nav {
+    display: none;
+}
+
+
+/* ========================================
+   15. TABLETS (até 1000px)
+======================================== */
+
+@media (max-width: 1000px) {
+
+    .donation-page {
+        padding: 28px 24px 24px;
+    }
+
+    .campaign-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .hero-section {
+        padding: 34px 28px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+}
+
+
+/* ========================================
+   16. MENU INFERIOR (até 768px)
+   Mesmo ponto de troca da Biblioteca.
+======================================== */
+
+@media (max-width: 768px) {
+
+    body {
+        padding-bottom: calc(var(--altura-mobile-nav) + env(safe-area-inset-bottom, 0px));
+        background-color: var(--cor-fundo-mobile);
+    }
+
+    /* Esconde desktop */
+
+    .topbar-desktop,
+    .page-layout .sidebar {
+        display: none;
+    }
+
+    .page-layout {
+        display: block;
+        min-height: 100vh;
+    }
+
+    /* Cabeçalho mobile */
+
+    .topbar {
+        min-height: var(--altura-mobile-header);
+
+        padding-top: env(safe-area-inset-top, 0px);
+
+        background: linear-gradient(
+            110deg,
+            var(--cor-verde-escuro),
+            var(--cor-verde-claro)
+        );
+
+        animation: none;
+    }
+
+    .topbar-mobile {
+        width: 100%;
+        min-height: var(--altura-mobile-header);
+
+        display: flex;
+        align-items: center;
+        gap: 14px;
+
+        padding: 0 20px;
+
+        color: #FFFFFF;
+    }
+
+    .back-button {
+        min-width: 44px;
+        min-height: 44px;
+
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+
+        color: #FFFFFF;
+        font-size: 23px;
+    }
+
+    .apoiar {
+        flex: 1;
+
+        color: #FFFFFF;
+
+        font-size: 17px;
+        font-weight: 500;
+    }
+
+    /* Página */
+
+    .donation-page {
+        min-height: calc(100vh - var(--altura-mobile-nav));
+        min-height: calc(100dvh - var(--altura-mobile-nav));
+
+        padding: 0 18px 24px;
+
+        background-color: var(--cor-fundo-mobile);
+    }
+
+    .hero-section {
+        margin: 18px 0 34px;
+    }
+
+    /* Menu inferior */
+
+    .footer-nav {
+        position: fixed;
+        z-index: 1000;
+
+        bottom: 0;
+        left: 0;
+        right: 0;
+
+        height: calc(var(--altura-mobile-nav) + env(safe-area-inset-bottom, 0px));
+
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+
+        background-color: #FFFFFF;
+
+        border-top: 1px solid var(--cor-borda);
+    }
+
+    .footer-nav a {
+        flex: 1;
+
+        min-width: 0;
+        min-height: 48px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+
+        color: #5F625E;
+
+        font-size: 10px;
+        font-weight: 500;
+    }
+
+    .footer-nav .nav-icon {
+        width: 21px;
+        height: 21px;
+
+        color: currentColor;
+    }
+
+    .footer-nav a.active {
+        color: var(--cor-verde-escuro);
+        font-weight: 700;
+    }
+
+    .footer-nav a:focus-visible {
+        outline-offset: -3px;
+    }
+
+    .footer-nav .foto-perfil img {
+        width: 30px;
+        height: 30px;
+
+        object-fit: cover;
+        border-radius: 50%;
+    }
+}
+
+
+/* ========================================
+   17. CELULARES (até 620px)
+======================================== */
+
+@media (max-width: 620px) {
+
+    .hero-section {
+        padding: 30px 20px;
+        border-radius: 16px;
+    }
+
+    .hero-eyebrow,
+    .section-eyebrow {
+        font-size: 11px;
+    }
+
+    .section-title {
+        font-size: 26px;
+        line-height: 1.3;
+    }
+
+    .hero-description {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .campaign-heading {
+        margin-bottom: 20px;
+    }
+
+    .campaign-heading h2 {
+        font-size: 21px;
+    }
+
+    .campaign-list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .campaign-card {
+        min-height: auto;
+        border-radius: 17px;
+    }
+
+    .campaign-card-content {
+        padding: 16px 14px;
+    }
+
+    .campaign-card h3 {
+        font-size: 18px;
+    }
+
+    .campaign-card p {
+        line-height: 1.6;
+    }
+
+    .campaign-progress {
+        margin-bottom: 18px;
+    }
+
+    .campaign-footer {
+        gap: 10px;
+        padding-top: 16px;
+    }
+
+    .campaign-value strong {
+        font-size: 15px;
+    }
+
+    .donate-button {
+        padding: 10px 14px;
+        font-size: 12px;
+    }
+}
+
+
+/* ========================================
+   18. CELULARES MENORES (até 360px)
+======================================== */
+
+@media (max-width: 360px) {
+
+    .donation-page {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .topbar-mobile {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .hero-section {
+        padding: 24px 16px;
+    }
+
+    .section-title {
+        font-size: 23px;
+    }
+
+    .hero-description {
+        font-size: 12px;
+    }
+
+    .campaign-card-content {
+        padding: 14px 12px;
+    }
+
+    .campaign-heading h2 {
+        font-size: 19px;
+    }
+
+    .campaign-card h3 {
+        font-size: 16px;
+    }
+
+    .campaign-card p {
+        font-size: 12px;
+    }
+
+    .campaign-footer {
+        gap: 8px;
+    }
+
+    .campaign-value strong {
+        font-size: 14px;
+    }
+
+    .donate-button {
+        padding-right: 10px;
+        padding-left: 10px;
+        font-size: 11px;
+    }
+}
+
+
+/* ========================================
+   19. MOVIMENTO REDUZIDO
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

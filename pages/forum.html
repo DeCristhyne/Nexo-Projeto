@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2e5034">
+    <title>Nexo | Comunidade</title>
+    
+    <link rel="stylesheet" href="../css/forum.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/nexo-layout.css">
+<link rel="stylesheet" href="../css/integracao.css">
+<link rel="stylesheet" href="../css/preferencias.css">
+<script src="../javascript/preferencias.js"></script>
+<link rel="icon" type="image/png" href="../img/logo_nexo.png">
+<link rel="stylesheet" href="../css/refinamento.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <aside class="sidebar">
+
+            <a href="../index.html" class="brand">
+                <span>Nexo</span>
+                <span class="brand-leaf" aria-hidden="true">
+                    <img class="logo" src="../img/logo.jpeg" alt="Logo do Nexo: flor de lótus rosa e folhas verdes">
+                </span>
+            </a>
+
+            <p class="sidebar-title">Menu</p>
+
+            <nav class="sidebar-nav" aria-label="Menu principal">
+
+                <a href="../index.html" class="nav-item">
+                    <span class="nav-icon">
+                        <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M19.75 21H14v-5.005a2 2 0 1 0-4 0V21H4.25C3.56 21 3 20.44 3 19.75v-9.315l8.13-7.885a1.24 1.24 0 0 1 1.74 0L21 10.435v9.315c0 .69-.56 1.25-1.25 1.25Zm-4.25-1.5h4v-8.435L12 3.795 4.5 11.07v8.435h4V16c0-1.93 1.57-3.5 3.5-3.5s3.5 1.57 3.5 3.5v3.505-.005Z"
+                                fill="#202023" />
+                        </svg>
+                    </span>
+                    <span>Home</span>
+                </a>
+
+                <a href="biblioteca.html" class="nav-item">
+                    <span class="nav-icon">
+                        <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M18.78 4H5.22L2 13.12v4.13A2.755 2.755 0 0 0 4.75 20h14.5A2.755 2.755 0 0 0 22 17.25v-4.13L18.78 4ZM6.28 5.5h11.44l2.47 7H14.5l-.19.46A2.495 2.495 0 0 1 12 14.5a2.495 2.495 0 0 1-2.31-1.54l-.19-.46H3.81l2.47-7Zm12.97 13H4.75c-.69 0-1.25-.56-1.25-1.25V14h5.035c.71 1.23 2.02 2 3.465 2 1.445 0 2.755-.77 3.465-2H20.5v3.25c0 .69-.56 1.25-1.25 1.25Z"
+                                fill="#202023" />
+                        </svg>
+                    </span>
+                    <span>Biblioteca</span>
+                </a>
+
+                <a href="profissionais.html" class="nav-item">
+                    <span class="nav-icon">
+                        <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M7 9C5.07 9 3.5 7.43 3.5 5.5S5.07 2 7 2s3.5 1.57 3.5 3.5S8.93 9 7 9Zm0-5.5a2 2 0 1 0-.001 3.999A2 2 0 0 0 7 3.5Zm6.5 2C13.5 7.43 15.07 9 17 9s3.5-1.57 3.5-3.5S18.93 2 17 2s-3.5 1.57-3.5 3.5Zm1.5 0a2 2 0 1 1 3.999-.001A2 2 0 0 1 15 5.5Zm-6.5 7c0 1.93 1.57 3.5 3.5 3.5s3.5-1.57 3.5-3.5S13.93 9 12 9s-3.5 1.57-3.5 3.5Zm1.5 0a2 2 0 1 1 3.999-.001A2 2 0 0 1 10 12.5Zm5.92 7.425.61 2.27v-.005l1.45-.39-.61-2.265a2.75 2.75 0 0 0-2.655-2.04h-5.43c-1.24 0-2.335.84-2.655 2.04l-.61 2.27 1.45.39.61-2.27c.145-.545.64-.925 1.205-.925h5.43c.565 0 1.06.38 1.205.925Zm4.505-7 .74 2.77 1.45-.39-.74-2.765a2.75 2.75 0 0 0-2.655-2.04h-2.215V12h2.215c.565 0 1.06.38 1.205.925Zm-19.04 2.38 1.45.39v-.005l.74-2.77c.145-.545.64-.925 1.205-.925h2.215v-1.5H4.78c-1.24 0-2.335.84-2.655 2.04l-.74 2.77Z"
+                                fill="#202023" />
+                        </svg>
+                    </span>
+                    <span>Profissionais</span>
+                </a>
+
+                <a href="doacoes.html" class="nav-item">
+                    <span class="nav-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path
+                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z" />
+                        </svg>
+                    </span>
+                    <span>Doações</span>
+                </a>
+
+                <a href="forum.html" class="nav-item active" aria-current="page">
+                    <span class="nav-icon">
+                        <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M2.77 17.7c.155.065.32.095.48.095l.005-.005c.32 0 .64-.125.88-.365L6.56 15h8.19a2.755 2.755 0 0 0 2.75-2.75v-6.5A2.755 2.755 0 0 0 14.75 3h-10A2.755 2.755 0 0 0 2 5.75v10.795c0 .51.3.96.77 1.155ZM3.5 5.75c0-.69.56-1.25 1.25-1.25h10c.69 0 1.25.56 1.25 1.25v6.5c0 .69-.56 1.25-1.25 1.25H5.94L3.5 15.94V5.75Zm16.365 15.68c.24.24.56.365.885.365v.005A1.245 1.245 0 0 0 22 20.55V10.255a2.755 2.755 0 0 0-2.75-2.75H19v1.5h.25c.69 0 1.25.56 1.25 1.25v9.69l-1.94-1.94h-6.81c-.69 0-1.25-.56-1.25-1.25V16.5H9v.255a2.755 2.755 0 0 0 2.75 2.75h6.19l1.925 1.925Z"
+                                fill="#202023" />
+                        </svg>
+                    </span>
+                    <span>Comunidade</span>
+                </a>
+
+            </nav>
+
+        </aside>
+
+        <main class="main-content">
+
+
+            <section class="library-page" id="topo">
+
+                <header class="mobile-header">
+
+                    <a href="../index.html" class="back-button" aria-label="Voltar">
+                        ←
+                    </a>
+
+                    <h1>Comunidade</h1>
+
+                    <button class="profile-avatar" type="button"
+                        aria-label="Meu perfil" hidden>
+                    </button>
+
+                </header>
+
+                <div class="page-heading">
+                    <h1>Comunidade</h1>
+                    <p class="page-sub">Se cuidar é um ato de liberdade. Um espaço aberto para perguntar, compartilhar e
+                        aprender sobre higiene pessoal, saúde sexual, saúde mental e bem-estar — sem tabu e sem
+                        julgamentos. Você participa com um apelido.</p>
+                    <span class="sem-boba">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="#2E5034" aria-hidden="true">
+                            <path
+                                d="M12 21s-7.5-4.6-9.8-9C.7 8.9 2.4 5 6.1 5c2.2 0 3.7 1.2 4.6 2.6l1.3 1.9 1.3-1.9C14.2 6.2 15.7 5 17.9 5c3.7 0 5.4 3.9 3.9 7-2.3 4.4-9.8 9-9.8 9Z"
+                                transform="scale(.92) translate(1,1)" />
+                        </svg>
+                        Aqui não existe pergunta boba
+                    </span>
+                </div>
+
+                <div class="forum-collage" aria-hidden="true"><img src="../img/comunidadeUnida.png" alt=""><img src="../img/colagens/collagem vai no seu tempo.png" alt=""></div><p class="nx-demo-note forum-note">Comunidade demonstrativa: não compartilhe informações pessoais ou de saúde identificáveis. As interações ficam neste navegador.</p><form class="search-form" role="search">
+
+                    <label for="busca" class="visually-hidden">
+                        Buscar no fórum
+                    </label>
+
+                    <input type="search" id="busca" placeholder="Buscar aqui">
+
+                    <button type="submit" aria-label="Buscar">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+                    </button>
+
+                </form>
+
+                <div class="filters" role="tablist" aria-label="Filtrar o feed">
+
+                    <button class="filter tab active" data-tab="populares" role="tab" aria-selected="true">
+                        Populares
+                    </button>
+
+                    <button class="filter tab" data-tab="recentes" role="tab" aria-selected="false">
+                        Recentes
+                    </button>
+
+                    <button class="filter tab" data-tab="meus" role="tab" aria-selected="false">
+                        Meus posts <span class="count" id="countMeus">0</span>
+                    </button>
+
+                    <button class="filter tab" data-tab="seguindo" role="tab" aria-selected="false">
+                        Seguindo <span class="count" id="countSeguindo">0</span>
+                    </button>
+
+                    <button class="filter tab" data-tab="salvos" role="tab" aria-selected="false">
+                        Salvos <span class="count" id="countSalvos">0</span>
+                    </button>
+
+                </div>
+
+                <div class="filters filters-cats" aria-label="Filtrar por categoria">
+
+                    <button class="filter cat-chip active" data-cat="Todas">
+                        Todas
+                    </button>
+
+                    <button class="filter cat-chip" data-cat="Saúde Mental">
+                        Saúde Mental
+                    </button>
+
+                    <button class="filter cat-chip" data-cat="Higiene">
+                        Higiene
+                    </button>
+
+                    <button class="filter cat-chip" data-cat="Bem-estar">
+                        Bem-estar
+                    </button>
+
+                    <button class="filter cat-chip" data-cat="Saúde Sexual">
+                        Saúde Sexual
+                    </button>
+
+                </div>
+
+                <div class="layout">
+                    <div>
+
+                        <section class="card composer" id="novo-post" aria-labelledby="titulo-novo-post">
+                            <h2 id="titulo-novo-post">Criar novo post</h2>
+                            <p class="sub">Escolha um apelido, conte o que está na sua cabeça e publique. Seu apelido
+                                fica salvo para os próximos posts e comentários.</p>
+                            <div class="form-erro" id="formErro" role="alert"></div>
+                            <form id="formPost">
+                                <div class="row2">
+                                    <div class="field">
+                                        <label for="apelido">Seu apelido</label>
+                                        <input type="text" id="apelido" maxlength="30"
+                                            placeholder="Ex.: Girassol Anônimo" autocomplete="off" />
+                                    </div>
+                                    <div class="field">
+                                        <label for="categoria">Categoria</label>
+                                        <select id="categoria">
+                                            <option>Saúde Mental</option>
+                                            <option>Higiene</option>
+                                            <option>Bem-estar</option>
+                                            <option>Saúde Sexual</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label for="tituloPost">Título do post</label>
+                                    <input type="text" id="tituloPost" maxlength="90"
+                                        placeholder="Resuma sua dúvida ou relato em uma frase" />
+                                </div>
+                                <div class="field">
+                                    <label for="textoPost">Seu texto</label>
+                                    <textarea id="textoPost" maxlength="1200"
+                                        placeholder="Conta com suas palavras… pode perguntar sem medo, aqui ninguém julga."></textarea>
+                                </div>
+                                <button type="submit" class="btn-publish">Publicar na comunidade</button>
+                            </form>
+                        </section>
+
+                        <div class="feed" id="feed" aria-live="polite"></div>
+
+                    </div>
+
+                    <aside class="side">
+                        <section class="card" id="regras">
+                            <h2>Combine com a gente</h2>
+                            <p>Para esse espaço continuar seguro para todo mundo:</p>
+                            <ul class="rules">
+                                <li><span class="rule-check">✓</span><span>Respeito sempre — cada pessoa está em um
+                                        momento diferente da jornada.</span></li>
+                                <li><span class="rule-check">✓</span><span>Nada de julgamentos: dúvida sobre o corpo e a
+                                        mente é dúvida legítima.</span></li>
+                                <li><span class="rule-check">✓</span><span>Relatos são experiências pessoais, não
+                                        diagnóstico. Para sintomas e tratamentos, procure uma profissional de
+                                        saúde.</span></li>
+                                <li><span class="rule-check">✓</span><span>Você participa com apelido — não compartilhe
+                                        dados pessoais seus nem de outras pessoas.</span></li>
+                            </ul>
+                        </section>
+
+                        <section class="card">
+                            <h2>Autoras para acompanhar</h2>
+                            <p>Seguir uma autora coloca os posts dela na aba <strong>Seguindo</strong>.</p>
+                            <div id="sugestoes"></div>
+                        </section>
+                    </aside>
+                </div>
+
+                <footer>
+                    <span><strong>Nexo</strong> — informação confiável, sem tabu e sem julgamentos.</span>
+                    <span>Se cuidar é um ato de liberdade.</span>
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <nav class="mobile-navigation" aria-label="Navegação inferior">
+
+        <a href="../index.html">
+            <span>
+                <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M19.75 21H14v-5.005a2 2 0 1 0-4 0V21H4.25C3.56 21 3 20.44 3 19.75v-9.315l8.13-7.885a1.24 1.24 0 0 1 1.74 0L21 10.435v9.315c0 .69-.56 1.25-1.25 1.25Zm-4.25-1.5h4v-8.435L12 3.795 4.5 11.07v8.435h4V16c0-1.93 1.57-3.5 3.5-3.5s3.5 1.57 3.5 3.5v3.505-.005Z"
+                        fill="#202023" />
+                </svg>
+            </span>
+            Início
+        </a>
+
+        <a href="biblioteca.html">
+            <span>
+                <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M18.78 4H5.22L2 13.12v4.13A2.755 2.755 0 0 0 4.75 20h14.5A2.755 2.755 0 0 0 22 17.25v-4.13L18.78 4ZM6.28 5.5h11.44l2.47 7H14.5l-.19.46A2.495 2.495 0 0 1 12 14.5a2.495 2.495 0 0 1-2.31-1.54l-.19-.46H3.81l2.47-7Zm12.97 13H4.75c-.69 0-1.25-.56-1.25-1.25V14h5.035c.71 1.23 2.02 2 3.465 2 1.445 0 2.755-.77 3.465-2H20.5v3.25c0 .69-.56 1.25-1.25 1.25Z"
+                        fill="#202023" />
+                </svg>
+            </span>
+            Biblioteca
+        </a>
+
+        <a href="doacoes.html">
+            <span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z" />
+                </svg>
+            </span>
+            Doações
+        </a>
+
+        <a href="profissionais.html">
+            <span>
+                <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M7 9C5.07 9 3.5 7.43 3.5 5.5S5.07 2 7 2s3.5 1.57 3.5 3.5S8.93 9 7 9Zm0-5.5a2 2 0 1 0-.001 3.999A2 2 0 0 0 7 3.5Zm6.5 2C13.5 7.43 15.07 9 17 9s3.5-1.57 3.5-3.5S18.93 2 17 2s-3.5 1.57-3.5 3.5Zm1.5 0a2 2 0 1 1 3.999-.001A2 2 0 0 1 15 5.5Zm-6.5 7c0 1.93 1.57 3.5 3.5 3.5s3.5-1.57 3.5-3.5S13.93 9 12 9s-3.5 1.57-3.5 3.5Zm1.5 0a2 2 0 1 1 3.999-.001A2 2 0 0 1 10 12.5Zm5.92 7.425.61 2.27v-.005l1.45-.39-.61-2.265a2.75 2.75 0 0 0-2.655-2.04h-5.43c-1.24 0-2.335.84-2.655 2.04l-.61 2.27 1.45.39.61-2.27c.145-.545.64-.925 1.205-.925h5.43c.565 0 1.06.38 1.205.925Zm4.505-7 .74 2.77 1.45-.39-.74-2.765a2.75 2.75 0 0 0-2.655-2.04h-2.215V12h2.215c.565 0 1.06.38 1.205.925Zm-19.04 2.38 1.45.39v-.005l.74-2.77c.145-.545.64-.925 1.205-.925h2.215v-1.5H4.78c-1.24 0-2.335.84-2.655 2.04l-.74 2.77Z"
+                        fill="#202023" />
+                </svg>
+            </span>
+            Profissionais
+        </a>
+
+        <a href="forum.html" class="selected" aria-current="page">
+            <span>
+                <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M2.77 17.7c.155.065.32.095.48.095l.005-.005c.32 0 .64-.125.88-.365L6.56 15h8.19a2.755 2.755 0 0 0 2.75-2.75v-6.5A2.755 2.755 0 0 0 14.75 3h-10A2.755 2.755 0 0 0 2 5.75v10.795c0 .51.3.96.77 1.155ZM3.5 5.75c0-.69.56-1.25 1.25-1.25h10c.69 0 1.25.56 1.25 1.25v6.5c0 .69-.56 1.25-1.25 1.25H5.94L3.5 15.94V5.75Zm16.365 15.68c.24.24.56.365.885.365v.005A1.245 1.245 0 0 0 22 20.55V10.255a2.755 2.755 0 0 0-2.75-2.75H19v1.5h.25c.69 0 1.25.56 1.25 1.25v9.69l-1.94-1.94h-6.81c-.69 0-1.25-.56-1.25-1.25V16.5H9v.255a2.755 2.755 0 0 0 2.75 2.75h6.19l1.925 1.925Z"
+                        fill="#202023" />
+                </svg>
+            </span>
+            Comunidade
+        </a>
+
+    </nav>
+
+    <button class="fab" id="fabNovo" type="button">✎ Novo post</button>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="../javascript/conta.js"></script>
+    <script src="../javascript/conta-ui.js"></script>
+    <script src="../javascript/forum.js"></script>
+    <script src="../javascript/acessibilidade.js"></script>
+
+<script src="../javascript/layout.js"></script>
+<script src="../javascript/acesso.js"></script>
+</body>
+
+</html>

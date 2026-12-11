@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2c732c">
+    <meta name="description" content="Artigos do Nexo sobre prevenção de ISTs, sexualidade, autoconhecimento, higiene e saúde emocional.">
+    <title>Nexo | Biblioteca</title>
+    
+    <link rel="stylesheet" href="../css/artigos.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/nexo-layout.css">
+<link rel="stylesheet" href="../css/integracao.css">
+<link rel="stylesheet" href="../css/preferencias.css">
+<script src="../javascript/preferencias.js"></script>
+<link rel="icon" type="image/png" href="../img/logo_nexo.png">
+<link rel="stylesheet" href="../css/refinamento.css">
+</head>
+<body>
+    <main class="main-content" id="conteudo" tabindex="-1">
+
+        <!-- LISTA -->
+        <div id="listaArtigos">
+            <section class="art-hero" aria-labelledby="tituloArtigos"><div>
+                <h1 id="tituloArtigos">Biblioteca Nexo: leia, aprenda e <span>cuide-se.</span></h1>
+                <p>Um só lugar para explorar todos os artigos, descobrir novos assuntos e cuidar de você, no seu ritmo.</p>
+            </div></section>
+
+            <div class="art-tools">
+                <form class="art-search" id="artBusca" role="search">
+                    <label class="visually-hidden" for="artQ" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Buscar artigos</label>
+                    <input type="search" id="artQ" placeholder="Buscar artigos" autocomplete="off"><button type="submit" aria-label="Buscar artigos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
+                </form>
+                <div class="art-chips" id="artChips" role="group" aria-label="Filtrar por categoria"></div>
+            </div>
+            <p id="artStatus" role="status" class="art-vazio" hidden></p>
+            <ul class="art-grid" id="artGrid"></ul>
+        </div>
+
+        <!-- LEITURA -->
+        <article class="art-leitor" id="leitorArtigo" hidden></article>
+
+    </main>
+    <script src="../javascript/conta.js"></script>
+    <script src="../javascript/artigos.js"></script>
+    <script src="../javascript/layout.js"></script>
+    <script src="../javascript/acessibilidade.js"></script>
+<script src="../javascript/acesso.js"></script>
+</body>
+</html>
